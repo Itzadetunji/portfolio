@@ -15,6 +15,7 @@ import {
 import { cn } from "#/lib/utils";
 import { withUtm } from "#/lib/utm";
 import PROJECTS_DATA from "../-data/projects.json";
+import { CurrentProjectPostcard } from "./CurrentProjectPostcard";
 import { Section } from "./Section";
 
 export type Project = {
@@ -23,11 +24,15 @@ export type Project = {
 	image?: string;
 	live?: string;
 	repo?: string;
+	/** Marks the project currently being built; rendered as the postcard. */
+	current?: boolean;
 };
 
 export const PROJECTS: Project[] = PROJECTS_DATA.projects;
+export const CURRENT_PROJECT = PROJECTS.find((project) => project.current);
+export const OTHER_PROJECTS = PROJECTS.filter((project) => !project.current);
 
-function ViewProjectLink({ href }: { href: string }) {
+export function ViewProjectLink({ href }: { href: string }) {
 	const arrowRef = useRef<HTMLSpanElement>(null);
 	const timelineRef = useRef<ReturnType<typeof createTimeline> | null>(null);
 
@@ -225,12 +230,17 @@ export function Projects() {
 			<h2 className="border-b border-border px-4 py-2 text-xl font-medium tracking-tight">
 				Projects
 			</h2>
-			<div className="relative grid grid-cols-1 sm:grid-cols-2">
+			{CURRENT_PROJECT ? (
+				<EntryReveal>
+					<CurrentProjectPostcard project={CURRENT_PROJECT} />
+				</EntryReveal>
+			) : null}
+			<div className="relative grid grid-cols-1 border-t border-border sm:grid-cols-2">
 				<div
 					aria-hidden
 					className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px bg-border sm:block"
 				/>
-				{PROJECTS.slice(0, 2).map((project, index) => (
+				{OTHER_PROJECTS.slice(0, 2).map((project, index) => (
 					<EntryReveal key={project.name} delayMs={index * 100}>
 						<ProjectCard project={project} />
 					</EntryReveal>

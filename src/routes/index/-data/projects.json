@@ -1,6 +1,13 @@
 {
 	"projects": [
 		{
+			"name": "Mecenara",
+			"description": "Creator support platform: one page where fans can tip, back funding goals, and buy digital products, with earnings tracked in a ledger and withdrawn straight to the creator's bank. Named after Maecenas, the Roman patron of the arts.",
+			"image": "/projects/projects-12.png",
+			"live": "https://mecenara.com/",
+			"current": true
+		},
+		{
 			"name": "Hemline Studio",
 			"description": "Studio OS for fashion designers: client profiles, collections, measurements, and orders in one place so client details stop disappearing into chats and notebooks.",
 			"image": "/projects/projects-10.webp",
