@@ -2,7 +2,7 @@
 
 import { GithubLogoIcon } from "@phosphor-icons/react";
 import { withUtm } from "#/lib/utm";
-import { type Project, ViewProjectLink } from "./Projects";
+import { type Project, ProjectPreview, ViewProjectLink } from "./Projects";
 
 const HEART_PATH =
 	"M24 42C24 42 3 28.5 3 16C3 8.2 8.6 3.2 15.2 3.2C19.2 3.2 21.7 5.6 24 9.2C26.3 5.6 28.8 3.2 32.8 3.2C39.4 3.2 45 8.2 45 16C45 28.5 24 42 24 42Z";
@@ -38,27 +38,6 @@ function MecenaraMark({ className }: { className?: string }) {
 				d={HEART_PATH}
 			/>
 		</svg>
-	);
-}
-
-/** Mecenara wordmark: "mecenara" + outlined lime heart. Ink follows the theme. */
-function MecenaraWordmark({ className }: { className?: string }) {
-	return (
-		<span
-			className={`inline-flex items-center gap-[0.12em] font-[Bricolage_Grotesque_Variable] leading-none font-bold tracking-[-0.04em] ${className ?? ""}`}
-		>
-			mecenara
-			<svg viewBox="0 0 48 48" className="size-[0.72em]" aria-hidden>
-				<title>Heart</title>
-				<path
-					d={HEART_PATH}
-					fill="#c6f24e"
-					stroke="currentColor"
-					strokeWidth="5"
-					strokeLinejoin="round"
-				/>
-			</svg>
-		</span>
 	);
 }
 
@@ -152,25 +131,22 @@ export function CurrentProjectPostcard({ project }: { project: Project }) {
 
 	return (
 		<div className="p-4">
-			<article className="relative grid grid-cols-1 rounded-[10px] border border-border p-1 sm:grid-cols-2">
-				{/* Left: picture side */}
-				<a
-					href={live}
-					target="_blank"
-					rel="noreferrer"
-					aria-label={`Visit ${project.name}`}
-					className="group relative flex min-h-50 flex-col items-center justify-center gap-3 overflow-hidden rounded-[6px] border border-border bg-muted outline-none select-none"
-				>
-					<span className="absolute top-2 left-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-						<PulseDot />
-						Currently building
-					</span>
-					<MecenaraMark className="size-12 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-3 group-focus-visible:-rotate-3 motion-reduce:transition-none" />
-					<MecenaraWordmark className="text-3xl" />
-					<span className="font-[Fraunces] text-sm text-muted-foreground italic">
-						Patron of the creators
-					</span>
-				</a>
+			<article className="relative grid grid-cols-1 rounded-[10px] border border-border p-1 sm:grid-cols-[1.35fr_1fr]">
+				{/* Left: picture side, same preview as the other project cards */}
+				<ProjectPreview
+					project={project}
+					framed={false}
+					className="h-50 sm:h-full"
+					imageClassName="object-left-top"
+					// Same frame ratio as the other cards, whatever the column height.
+					frameClassName="sm:h-auto sm:aspect-[9/5] sm:group-hover:h-auto sm:group-focus-visible:h-auto"
+					badge={
+						<span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+							<PulseDot />
+							Currently building
+						</span>
+					}
+				/>
 
 				{/* Right: message + address side, split by a dashed postcard line */}
 				<div className="relative flex flex-col gap-3 border-t border-dashed border-border p-3 pt-4 sm:border-t-0 sm:border-l sm:pt-3 sm:pl-4">

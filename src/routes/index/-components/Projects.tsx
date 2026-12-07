@@ -3,7 +3,7 @@
 import { ArrowRightIcon, GithubLogoIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { createTimeline, utils } from "animejs";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { EntryReveal } from "#/components/EntryReveal";
 import { FloatingBlobs } from "#/components/FloatingBlobs";
 import {
@@ -99,14 +99,40 @@ export function ViewProjectLink({ href }: { href: string }) {
 	);
 }
 
-function ProjectPreview({ project }: { project: Project }) {
+export function ProjectPreview({
+	project,
+	badge,
+	framed = true,
+	className,
+	imageClassName,
+	frameClassName,
+}: {
+	project: Project;
+	/** Optional overlay pinned to the preview's top-right corner. */
+	badge?: ReactNode;
+	/** Wrap in the outer bordered frame. Off when the parent already frames it. */
+	framed?: boolean;
+	className?: string;
+	imageClassName?: string;
+	/** Overrides for the browser-frame box that holds the image. */
+	frameClassName?: string;
+}) {
 	const live = project.live;
 	const image = project.image;
 	const [active, setActive] = useState(false);
 
 	const preview = (
-		<div className="rounded-[10px] border border-border p-1">
-			<div className="relative h-50 overflow-hidden rounded-[6px] border border-border bg-muted select-none">
+		<div
+			className={cn(
+				framed ? "rounded-[10px] border border-border p-1" : "h-full",
+			)}
+		>
+			<div
+				className={cn(
+					"relative h-50 overflow-hidden rounded-[6px] border border-border bg-muted select-none",
+					className,
+				)}
+			>
 				<div
 					aria-hidden
 					className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-focus-visible:opacity-100 group-hover:opacity-100 motion-reduce:transition-none"
@@ -123,8 +149,16 @@ function ProjectPreview({ project }: { project: Project }) {
 				>
 					{project.name}
 				</span>
+				{badge ? (
+					<div className="absolute top-2 right-2 z-10">{badge}</div>
+				) : null}
 				{image ? (
-					<div className="absolute bottom-0 left-1/2 h-[75%] w-[80%] -translate-x-1/2 rounded-t-md border border-b-0 border-border bg-background p-0.5 pb-0 transition-all duration-300 group-focus-visible:h-[70%] group-hover:h-[70%] motion-reduce:transition-none motion-reduce:group-focus-visible:h-[75%] motion-reduce:group-hover:h-[75%]">
+					<div
+						className={cn(
+							"absolute bottom-0 left-1/2 h-[75%] w-[80%] -translate-x-1/2 rounded-t-md border border-b-0 border-border bg-background p-0.5 pb-0 transition-all duration-300 group-focus-visible:h-[70%] group-hover:h-[70%] motion-reduce:transition-none motion-reduce:group-focus-visible:h-[75%] motion-reduce:group-hover:h-[75%]",
+							frameClassName,
+						)}
+					>
 						<div className="relative h-full w-full overflow-hidden rounded-t-sm">
 							<img
 								src={image}
@@ -133,7 +167,10 @@ function ProjectPreview({ project }: { project: Project }) {
 								height={630}
 								loading="lazy"
 								decoding="async"
-								className="absolute inset-x-0 top-0 h-[110%] w-full object-cover object-top transition-[height] duration-300 group-focus-visible:h-[115%] group-hover:h-[115%] motion-reduce:transition-none motion-reduce:group-focus-visible:h-[110%] motion-reduce:group-hover:h-[110%]"
+								className={cn(
+									"absolute inset-x-0 top-0 h-[110%] w-full object-cover object-top transition-[height] duration-300 group-focus-visible:h-[115%] group-hover:h-[115%] motion-reduce:transition-none motion-reduce:group-focus-visible:h-[110%] motion-reduce:group-hover:h-[110%]",
+									imageClassName,
+								)}
 							/>
 						</div>
 					</div>
@@ -151,7 +188,7 @@ function ProjectPreview({ project }: { project: Project }) {
 
 	if (!live) {
 		return (
-			<div className="group block outline-none" {...interaction}>
+			<div className="group block h-full outline-none" {...interaction}>
 				{preview}
 			</div>
 		);
@@ -162,7 +199,7 @@ function ProjectPreview({ project }: { project: Project }) {
 			href={withUtm(live)}
 			target="_blank"
 			rel="noreferrer"
-			className="group block outline-none"
+			className="group block h-full outline-none"
 			{...interaction}
 		>
 			{preview}
